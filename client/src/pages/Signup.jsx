@@ -16,6 +16,10 @@ export default function Signup() {
   async function handleSubmit(e) {
     e.preventDefault()
 
+    if (name.trim().split(/\s+/).length < 2) {
+      setError('Please enter your name and surname.')
+      return
+    }
     if (password.length < 8) {
       setError('Password must be at least 8 characters.')
       return

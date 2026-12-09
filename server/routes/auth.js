@@ -11,6 +11,10 @@ router.post('/signup', async (req, res) => {
   if (!name || !email || !password) {
     return res.status(400).json({ error: 'Name, email and password are required.' })
   }
+  const cleanName = typeof name === 'string' ? name.trim().replace(/\s+/g, ' ') : ''
+if (cleanName.split(' ').length < 2) {
+  return res.status(400).json({ error: 'Please enter your name and surname.' })
+}
   if (password.length < 8) {
     return res.status(400).json({ error: 'Password must be at least 8 characters.' })
   }
@@ -39,7 +43,7 @@ router.post('/signup', async (req, res) => {
   const { data, error } = await supabase
     .from('users')
     .insert({
-      name: name.trim(),
+      name: cleanName,
       email: cleanEmail,
       password_hash,
       role: 'user',
